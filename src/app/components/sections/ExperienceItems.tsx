@@ -20,7 +20,9 @@ export default function ExperienceItem() {
       <div className="bg-spotify-gray px-6 py-4">
         <h2 className="text-xl font-semibold mb-1">Professional Experience</h2>
         <p className="flex items-center gap-1.5 text-spotify-grey text-sm">
-          <CiGlobe className="text-lg" />6 positions • 3 internships
+          <CiGlobe className="text-lg" />
+          {experienceLists.length} positions •{" "}
+          {experienceLists.filter((position) => position.positionTitle.includes("Intern")).length} internships
         </p>
       </div>
 

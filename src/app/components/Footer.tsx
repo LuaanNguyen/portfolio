@@ -8,8 +8,7 @@ export default function Footer() {
         &copy; {new Date().getFullYear()} Luan
       </p>
       <p className="text-spotify-light-gray max-md:text-sm mt-5">
-        Built with NextJS, TailwindCSS, and Aceternity UI. Check out the source
-        code{" "}
+        Check out the source code{" "}
         <TrackedAnchor
           target="_blank"
           href="https://github.com/LuaanNguyen/portfolio"

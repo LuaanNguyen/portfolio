@@ -42,4 +42,10 @@ export const experienceLists: experienceListsProps[] = [
     positionTitle: "IT Consultant",
     date: "May 2024 – August 2024",
   },
+  {
+    companyName: "Pinear",
+    url: "https://www.linkedin.com/company/pinearllc/",
+    positionTitle: "Software Engineer Intern",
+    date: "March 2024 - May 2024",
+  },
 ];
