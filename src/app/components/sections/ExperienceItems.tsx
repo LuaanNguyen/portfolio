@@ -14,7 +14,7 @@ import { TrackedAnchor } from "../analytics/TrackedLink";
 export default function ExperienceItem() {
   return (
     <section
-      className="relative col-span-1 row-span-1 col-start-2 row-start-1 animate-card-reveal [animation-delay:70ms] motion-reduce:animate-none xl:col-span-2 xl:row-span-4 xl:col-start-3 bg-spotify-light-dark rounded-xl max-md:overflow-y-scroll overflow-hidden max-md:col-span-1"
+      className="relative min-w-0 col-span-1 row-span-1 col-start-2 row-start-1 animate-card-reveal [animation-delay:70ms] motion-reduce:animate-none xl:col-span-2 xl:row-span-4 xl:col-start-3 bg-spotify-light-dark rounded-xl overflow-hidden max-md:col-span-1"
       id="experience"
     >
       <div className="bg-spotify-gray px-6 py-4">
@@ -27,15 +27,15 @@ export default function ExperienceItem() {
       </div>
 
       <div className="px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <button
               className="rounded-full bg-spotify-green p-3.5 md:hover:scale-105 transition-transform"
               aria-label="Play experience showcase"
             >
               <FaPlay className="text-spotify-black text-sm" />
             </button>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-1 sm:gap-5">
               <button aria-label="Shuffle experiences">
                 <IoShuffle className="text-3xl text-spotify-grey md:hover:text-white transition-colors" />
               </button>
@@ -63,7 +63,7 @@ export default function ExperienceItem() {
 
 function Positions() {
   return (
-    <div className="relative px-4 pb-4 md:overflow-y-auto sm:h-[300px]">
+    <div className="relative px-4 pb-4 md:overflow-y-auto md:h-[300px]">
       <div
         className="absolute bottom-8 left-[38px] top-5 w-px bg-gradient-to-b from-spotify-green via-spotify-green/40 to-transparent"
         aria-hidden="true"

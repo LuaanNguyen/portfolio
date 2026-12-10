@@ -16,14 +16,18 @@ export default function MobileNav({ handleMobile }: MobileNavProps) {
 
   const links = [
     {
+      section: "Introduction",
+      href: isOnBlogPage ? "/#profile" : "#profile",
+    },
+    {
       section: "Experience",
       href: isOnBlogPage ? "/#experience" : "#experience",
     },
+    { section: "Projects", href: isOnBlogPage ? "/#project" : "#project" },
     {
       section: "Favorite Reads",
       href: isOnBlogPage ? "/#favorite-reads" : "#favorite-reads",
     },
-    { section: "Projects", href: isOnBlogPage ? "/#project" : "#project" },
     {
       section: "Contributions",
       href: isOnBlogPage ? "/#contribution" : "#contribution",

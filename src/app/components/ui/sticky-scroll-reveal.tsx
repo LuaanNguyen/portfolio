@@ -2,9 +2,6 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import ProjectStatusBadge, {
-  type ProjectStatus,
-} from "./ProjectStatusBadge";
 
 export const StickyScroll = ({
   content,
@@ -16,7 +13,6 @@ export const StickyScroll = ({
     content?: React.ReactNode;
     backgroundGradient?: string;
     backgroundColor?: string;
-    status?: ProjectStatus;
   }[];
   contentClassName?: string;
 }) => {
@@ -85,6 +81,10 @@ export const StickyScroll = ({
       }}
       className="h-[38.5rem] overflow-y-auto flex justify-center relative space-x-4 rounded-md py-6 px-4"
       ref={ref}
+      id="featured-projects-scroll"
+      tabIndex={0}
+      role="region"
+      aria-label="Featured projects, scroll to explore"
     >
       <div className="div relative flex items-start">
         <div className="max-w-xl">
@@ -120,15 +120,10 @@ export const StickyScroll = ({
       <div
         style={{ background: backgroundGradient }}
         className={cn(
-          "relative hidden h-fit rounded-xl bg-white lg:block sticky top-14",
+          "hidden aspect-[4/3] w-[42%] shrink-0 self-start overflow-hidden rounded-xl bg-white lg:block sticky top-14 [&>a]:block [&>a]:h-full [&>a>img]:h-full [&>a>img]:w-full [&>a>img]:object-contain",
           contentClassName,
         )}
       >
-        {content[activeCard].status ? (
-          <div className="absolute left-2 top-2 z-10">
-            <ProjectStatusBadge status={content[activeCard].status} />
-          </div>
-        ) : null}
         {content[activeCard].content ?? null}
       </div>
     </motion.div>

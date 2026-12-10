@@ -22,10 +22,10 @@ const dashboardCards = [
   { name: "spotify", className: "col-[5/7] row-[5/6] bg-[#34474f]" },
 ] as const;
 
-export default function Loader() {
+export default function Loader({ fading = false }: { fading?: boolean }) {
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-spotify-black"
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-spotify-black transition-opacity duration-200 motion-reduce:transition-none ${fading ? "pointer-events-none opacity-0" : "opacity-100"}`}
       role="status"
       aria-label="Loading portfolio"
     >

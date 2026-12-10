@@ -1,174 +1,119 @@
+"use client";
+
 import { MdClose } from "react-icons/md";
-import { ProjectsProps } from "../../page";
 import { CiGlobe } from "react-icons/ci";
-import Image from "next/image";
-import {
-  personalProjects,
-  type personalProjectType,
-} from "../../../../data/projects";
-import { IoPlayCircle } from "react-icons/io5"; // Import play icon
-import { useState } from "react";
+import { IoPlayCircle } from "react-icons/io5";
+import { useEffect, useId, useRef, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
-import ProjectStatusBadge, {
-  type ProjectStatus,
-} from "../ui/ProjectStatusBadge";
+import type { ProjectsProps } from "../../page";
+import { personalProjects, type personalProjectType } from "../../../../data/projects";
+import Image from "../ui/ReadyImage";
 import { TrackedLink } from "../analytics/TrackedLink";
 
-type ExperienceItemProps = {
-  className?: string; // Optional className prop
-};
+type OpenedProjectsProps = ProjectsProps & { className?: string };
 
-type ProjectsPropsWithClassName = ProjectsProps & ExperienceItemProps;
-
-export default function OpenedExperienceItem({
-  onSetExperienceSection,
-  className,
-}: ProjectsPropsWithClassName) {
+export default function OpenedProjects({ onSetExperienceSection, className = "" }: OpenedProjectsProps) {
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
-  
-  // Dynamic date formatting
-  const currentDate = new Date();
-  const formattedDate = currentDate.toLocaleDateString('en-US', { 
-    month: 'long', 
-    year: 'numeric' 
-  });
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const formattedDate = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  useEffect(() => {
+    if (!onSetExperienceSection) return;
+    closeButton.current?.focus({ preventScroll: true });
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onSetExperienceSection();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onSetExperienceSection]);
 
   return (
-    <div
+    <section
       id="project"
-      className={`${className} col-span-1 row-span-2 col-start-2 row-start-1 animate-card-reveal [animation-delay:140ms] motion-reduce:animate-none xl:col-span-4 xl:row-span-6 xl:col-start-3 bg-spotify-light-dark rounded-xl overflow-hidden flex flex-col sm:h-[800px]`}
+      aria-label="Projects"
+      className={`${className} min-w-0 col-span-1 row-span-2 col-start-2 row-start-1 animate-card-reveal [animation-delay:140ms] motion-reduce:animate-none xl:col-span-4 xl:row-span-6 xl:col-start-3 bg-spotify-light-dark rounded-xl overflow-hidden flex flex-col md:h-[800px]`}
     >
       <div className="sticky top-0 bg-spotify-light-dark z-10">
-        <div className="flex justify-between items-center px-6 py-4 bg-spotify-gray">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-bold">Projects</h2>
+        <div className="flex justify-between items-center gap-3 px-5 py-4 md:px-6 bg-spotify-gray">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <h2 className="text-xl md:text-2xl font-bold">Projects</h2>
             <p className="flex items-center text-spotify-grey text-sm gap-1.5">
-              <CiGlobe className="text-xl text-spotify-white" />
+              <CiGlobe className="shrink-0 text-xl text-spotify-white" aria-hidden="true" />
               {personalProjects.length} completed projects • Updated {formattedDate}
             </p>
           </div>
-
-          <button
-            type="button"
-            className="p-3 md:hover:bg-[#282828] rounded-full transition-colors max-md:hidden"
-            onClick={onSetExperienceSection}
-            aria-label="Close expanded projects view"
-          >
-            <MdClose className="text-2xl" />
-          </button>
+          {onSetExperienceSection ? (
+            <button
+              ref={closeButton}
+              type="button"
+              className="shrink-0 p-3 md:hover:bg-[#282828] rounded-full transition-colors"
+              onClick={onSetExperienceSection}
+              aria-label="Close expanded projects view"
+            >
+              <MdClose className="text-2xl" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
       </div>
-
-      <section className="grid grid-cols-3 max-xl:grid-cols-2 max-md:grid-cols-1 gap-4 p-6 pt-2 overflow-y-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4 md:p-6 md:pt-2 md:overflow-y-auto">
         {personalProjects.map((project, idx) => (
-          <TrackedLink
-            target="_blank"
+          <ProjectCard
             key={project.title}
-            href={project.href}
-            rel="noopener noreferrer"
-            className="group"
-            analyticsEvent="project_open"
-            analyticsData={{ project: project.title, source: "all_projects" }}
-          >
-            <ProjectCard
-              project={project}
-              idx={idx}
-              isExpanded={expandedIdx === idx}
-              onToggle={() => setExpandedIdx(expandedIdx === idx ? null : idx)}
-            />
-          </TrackedLink>
+            project={project}
+            isExpanded={expandedIdx === idx}
+            onToggle={() => setExpandedIdx(expandedIdx === idx ? null : idx)}
+          />
         ))}
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
-type SingleProjectType = personalProjectType[number];
-function ProjectCard({
-  project,
-  idx,
-  isExpanded,
-  onToggle,
-}: {
-  project: SingleProjectType;
-  idx: number;
+function ProjectCard({ project, isExpanded, onToggle }: {
+  project: personalProjectType[number];
   isExpanded: boolean;
   onToggle: () => void;
 }) {
+  const descriptionId = useId();
   return (
-    <div className="relative md:hover:bg-[#282828] transition-colors p-4 rounded-xl flex flex-col gap-3">
-      <div className="relative">
-        <Image
-          src={project.imageSrc}
-          alt={project.imageAlt}
-          width={400}
-          height={400}
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="rounded-lg w-full aspect-video object-cover"
-        />
-        <div className="absolute left-2 top-2 z-10">
-          <ProjectStatusBadge status={getProjectStatus(project)} />
+    <article className="group min-w-0 md:hover:bg-[#282828] transition-colors p-2 md:p-4 rounded-xl flex flex-col gap-3">
+      <TrackedLink
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block rounded-lg"
+        aria-label={`View project: ${project.title}`}
+        analyticsEvent="project_open"
+        analyticsData={{ project: project.title, source: "all_projects" }}
+      >
+        <div className="relative aspect-video overflow-hidden rounded-lg bg-black/20">
+          <Image src={project.imageSrc} alt={project.imageAlt} fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 md:group-hover:opacity-100 transition-opacity bg-black/20" aria-hidden="true">
+            <IoPlayCircle className="text-spotify-green text-5xl drop-shadow-lg" />
+          </div>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 md:group-hover:opacity-100 transition-opacity bg-black/20">
-          <IoPlayCircle className="text-spotify-green text-5xl drop-shadow-lg" />
-        </div>
+        <h3 className="mt-3 text-lg font-bold">{project.title}</h3>
+      </TrackedLink>
+      <p id={descriptionId} className={`text-sm text-spotify-grey break-words whitespace-pre-line ${isExpanded ? "" : "line-clamp-2"}`}>
+        {project.description}
+      </p>
+      {project.description.length > 80 ? (
+        <button type="button" aria-expanded={isExpanded} aria-controls={descriptionId}
+          aria-label={`${isExpanded ? "Show less" : "Read more"} about ${project.title}`}
+          className="flex min-h-11 items-center gap-1 text-xs font-semibold px-3 py-2 rounded-md transition-colors w-fit bg-[#232323] text-spotify-green md:hover:bg-spotify-green/10"
+          onClick={onToggle}>
+          <span>{isExpanded ? "Show less" : "Read more"}</span>
+          <FiChevronDown aria-hidden="true" className={`transition-transform motion-reduce:transition-none text-base ml-0.5 ${isExpanded ? "rotate-180" : ""}`} />
+        </button>
+      ) : null}
+      <div className="flex gap-1.5 flex-wrap">
+        {project.tech.map((tech) => <span className="text-[10px] bg-[#2b2b2b] text-spotify-light-gray px-2 py-1 rounded-md" key={tech}>{tech}</span>)}
       </div>
-      <div className="flex flex-col gap-2">
-        <h4 className="text-lg font-bold">{project.title}</h4>
-        <p
-          className={`text-sm text-spotify-grey break-words whitespace-pre-line ${
-            isExpanded ? "" : "line-clamp-2"
-          }`}
-        >
-          {project.description}
-        </p>
-        {project.description.length > 80 && (
-          <button
-            className={`flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-md transition-all duration-200 w-fit
-              ${
-                isExpanded
-                  ? "bg-spotify-green/20 text-spotify-green"
-                  : "bg-[#232323] text-spotify-green md:hover:bg-spotify-green/10"
-              }
-              md:hover:shadow-md`}
-            onClick={(e) => {
-              e.preventDefault();
-              onToggle();
-            }}
-          >
-            <span>{isExpanded ? "Show less" : "Read more"}</span>
-            <FiChevronDown
-              className={`transition-transform duration-200 text-base ml-0.5 ${
-                isExpanded ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        )}
-        <div className="flex gap-1.5 flex-wrap">
-          {project.tech.map((el) => (
-            <div
-              className="text-[10px] bg-[#2b2b2b] text-spotify-light-gray px-2 py-1 rounded-md"
-              key={el}
-            >
-              {el}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    </article>
   );
-}
-
-function getProjectStatus(project: SingleProjectType): ProjectStatus {
-  const title = project.title.toLowerCase();
-
-  if (title.includes("winner")) return "Winner";
-  if (title.includes("wireless model") || title.includes("fraud detection")) {
-    return "Research";
-  }
-  if (title.includes("hack")) return "Hackathon";
-  if (project.href.startsWith("/blog/")) return "Case Study";
-  if (project.href.includes("github.com")) return "Open Source";
-
-  return "Live";
 }

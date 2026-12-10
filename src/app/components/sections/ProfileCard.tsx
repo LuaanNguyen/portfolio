@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "../ui/ReadyImage";
 import { BackgroundGradient } from "../ui/background-gradient";
 import { TrackedLink } from "../analytics/TrackedLink";
 
@@ -9,7 +9,7 @@ export default function ProfileCard() {
   return (
     <div
       className="relative col-span-1 row-span-2 col-start-1 row-start-1 w-full min-w-0 animate-card-reveal motion-reduce:animate-none xl:col-span-2 xl:row-span-6 bg-spotify-light-dark rounded-xl p-4 max-md:p-3"
-      id="#profile"
+      id="profile"
     >
       <div className="flex flex-col gap-7 max-md:gap-5">
         <BackgroundGradient containerClassName="w-full max-w-[408px] rounded-[40px] place-self-center">

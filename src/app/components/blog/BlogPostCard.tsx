@@ -1,6 +1,6 @@
 import React from "react";
 import { FaCalendarAlt, FaClock } from "react-icons/fa";
-import Image from "next/image";
+import Image from "../ui/ReadyImage";
 import { BlogPost } from "../../../lib/blog";
 import { TrackedLink } from "../analytics/TrackedLink";
 

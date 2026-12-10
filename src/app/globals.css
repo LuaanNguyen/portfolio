@@ -6,6 +6,46 @@ html {
   scroll-behavior: smooth;
 }
 
+:is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #1db954 !important;
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+.page-enter {
+  animation: page-enter 240ms ease-out both;
+}
+
+.ready-image {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.ready-image[data-loaded="true"] {
+  opacity: 1;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter { animation: none; }
+  .ready-image { opacity: 1; transition: none; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  :is(button, a[aria-label]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 @layer utilities {
   /* Define background colors */
   .bg-spotify-green {
