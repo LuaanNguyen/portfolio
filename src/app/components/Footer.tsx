@@ -21,20 +21,6 @@ export default function Footer() {
         </TrackedAnchor>
         .
       </p>
-      <p className="text-spotify-light-gray max-md:text-sm mt-3">
-        Want the website template? Use{" "}
-        <TrackedAnchor
-          target="_blank"
-          href="https://github.com/LuaanNguyen/spotify-portfolio"
-          className="text-spotify-green font-semibold underline"
-          rel="noopener noreferrer"
-          analyticsEvent="repository_open"
-          analyticsData={{ repository: "spotify-portfolio", source: "footer" }}
-        >
-          spotify-portfolio
-        </TrackedAnchor>
-        .
-      </p>
     </footer>
   );
 }

@@ -64,10 +64,6 @@ export default function ExperienceItem() {
 function Positions() {
   return (
     <div className="relative px-4 pb-4 md:overflow-y-auto md:h-[300px]">
-      <div
-        className="absolute bottom-8 left-[38px] top-5 w-px bg-gradient-to-b from-spotify-green via-spotify-green/40 to-transparent"
-        aria-hidden="true"
-      />
       {experienceLists.map((position: experienceListsProps, index: number) => (
         <div
           className="group relative flex items-center gap-4 rounded-lg p-2.5 transition-colors md:hover:bg-[#282828]"
