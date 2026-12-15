@@ -105,10 +105,10 @@ function ProjectCard({ project, isExpanded, onToggle }: {
       {project.description.length > 80 ? (
         <button type="button" aria-expanded={isExpanded} aria-controls={descriptionId}
           aria-label={`${isExpanded ? "Show less" : "Read more"} about ${project.title}`}
-          className="flex min-h-11 items-center gap-1 text-xs font-semibold px-3 py-2 rounded-md transition-colors w-fit bg-[#232323] text-spotify-green md:hover:bg-spotify-green/10"
+          className="flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-md transition-colors w-fit bg-[#232323] text-spotify-green md:hover:bg-spotify-green/10"
           onClick={onToggle}>
           <span>{isExpanded ? "Show less" : "Read more"}</span>
-          <FiChevronDown aria-hidden="true" className={`transition-transform motion-reduce:transition-none text-base ml-0.5 ${isExpanded ? "rotate-180" : ""}`} />
+          <FiChevronDown aria-hidden="true" className={`transition-transform motion-reduce:transition-none text-sm ${isExpanded ? "rotate-180" : ""}`} />
         </button>
       ) : null}
       <div className="flex gap-1.5 flex-wrap">
